@@ -1510,6 +1510,9 @@ class AxisAdjustment(Plugin):
                 try:
                     correction = float(parts[0])
                 except ValueError:
+                    correction = None
+                # float() also accepts nan, inf, and overflows such as 1e309
+                if correction is None or not math.isfinite(correction):
                     raise RuntimeError("Invalid target_calibration: " + value)
             options.targetCalibrations[target] = TargetCalibration(
                 target, correction, calculate
