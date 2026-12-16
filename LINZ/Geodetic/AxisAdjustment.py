@@ -174,7 +174,7 @@ class AxisParams(object):
                 self.axes
             )
         if self.params[2] is not None:
-            self.centre += params[[self.params[2:5]]]
+            self.centre += params[self.params[2:5]]
         return True
 
     @staticmethod
