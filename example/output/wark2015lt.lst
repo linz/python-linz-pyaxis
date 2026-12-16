@@ -35,7 +35,7 @@ Iteration 2: max coord change 0.2909m at TWS3
 Iteration 3: max coord change 0.0085m at TWS3
 Iteration 4: max coord change 0.0000m at TWS3
 
-Sum of squared residuals:     862.557195
+Sum of squared residuals:     862.557144
 Number of parameters:         1252
 Number of observations:       2139
 Degrees of freedom:           887
@@ -44,17 +44,159 @@ Standard error of unit weight 0.9861
 Summary of residuals
 
   Type       NRes   RMS   
-  AZ            4   0.0000
-  GX            8   0.9994
+  AZ            3   0.0000
+  GX            8   0.9986
   HA          257   1.0344
   HD            1   0.0419
   LV           46   0.9409
   SD          328   0.9068
-  ZD          396   1.0302
+  ZD          397   1.0289
 
 ======================================================================
 Phase 2: Antenna initial parameter estimation
 
+
+Setting up axes for antenna WARK12M
+
+Initiallizing arc W
+ Setting up target 1
+   Target has 12 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00018m at 04W1
+ Setting up target 3
+   Target has 12 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00034m at 28W3
+ Setting up target 4
+   Target has 12 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00041m at 12W4
+ Setting up target 5
+   Target has 11 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00032m at 28W5
+ Setting up target 6
+   Target has 12 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00029m at 12W6
+ Combining targets axes to arc axis
+     Centre offsets (X,Y,distance)
+       1     0.0002 -0.0001  0.0002
+       3    -0.0001 -0.0001  0.0001
+       4    -0.0001  0.0001  0.0001
+       5    -0.0002  0.0000  0.0002
+       6     0.0002  0.0001  0.0002
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00052m at 28W4
+ Arc is for azimuth axis
+ Arc uses targets: 1 3 4 5 6
+ Arc uses orientations: 00 02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34
+
+Initiallizing arc X
+ Setting up target 1
+   Target has 12 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00022m at 22X1
+ Setting up target 3
+   Target has 11 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00029m at 10X3
+ Setting up target 4
+   Target has 12 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00019m at 14X4
+ Setting up target 5
+   Target has 12 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00024m at 20X5
+ Setting up target 6
+   Target has 11 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00029m at 24X6
+ Combining targets axes to arc axis
+     Centre offsets (X,Y,distance)
+       1     0.0000 -0.0002  0.0002
+       3    -0.0001  0.0003  0.0003
+       4     0.0000  0.0000  0.0000
+       5    -0.0000 -0.0000  0.0001
+       6     0.0001 -0.0001  0.0002
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00051m at 12X6
+ Arc is for azimuth axis
+ Arc uses targets: 1 3 4 5 6
+ Arc uses orientations: 00 02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34
+
+Initiallizing arc Y
+ Setting up target 1
+   Target has 10 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00027m at 00Y1
+ Setting up target 3
+   Target has 10 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00014m at 70Y3
+ Setting up target 4
+   Target has 9 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00015m at 30Y4
+ Setting up target 5
+   Target has 10 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00015m at 40Y5
+ Combining targets axes to arc axis
+     Centre offsets (X,Y,distance)
+       1     0.0003  0.0000  0.0003
+       3    -0.0007  0.0001  0.0007
+       4     0.0000  0.0002  0.0002
+       5     0.0003 -0.0002  0.0004
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00064m at 90Y3
+ Arc is for elevation axis
+ Arc uses targets: 1 3 4 5
+ Arc uses orientations: 00 10 20 30 40 50 60 70 80 90
+
+Initiallizing arc Z
+ Setting up target 1
+   Target has 10 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00026m at 40Z1
+ Setting up target 3
+   Target has 10 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00054m at 40Z3
+ Setting up target 4
+   Target has 9 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00034m at 50Z4
+ Setting up target 5
+   Target has 10 observations
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00044m at 50Z5
+ Combining targets axes to arc axis
+     Centre offsets (X,Y,distance)
+       1     0.0012  0.0002  0.0012
+       3    -0.0021  0.0001  0.0021
+       4     0.0001  0.0000  0.0001
+       5     0.0008 -0.0004  0.0009
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00137m at 90Z3
+ Arc is for elevation axis
+ Arc uses targets: 1 3 4 5
+ Arc uses orientations: 00 10 20 30 40 50 60 70 80 90
+
+ Merging elevation axis targets
+     Arc Y: maximum offset merging targets 0.0000
+     Arc Z: maximum offset merging targets 0.0015
+     Elevation arc Y: orientation -42.2489 offset -0.0009 m  misalignment 0.0134 degrees
+     Elevation arc Z: orientation 47.8160 offset -0.0009 m  misalignment 0.0170 degrees
+
+ Merging azimuth arcs
+     Arc W: maximum offset merging targets 0.0000
+     Arc X: maximum offset merging targets 0.0002
+
+ Solving for all antenna parameters
+     Target axis solution converged after 3 iterations
+     Maximum coordinate residual 0.00166m at 90Z3
 
 Setting up axes for antenna WARK30M
 
@@ -77,10 +219,10 @@ Initiallizing arc A
      Maximum coordinate residual 0.00179m at 12A4
  Combining targets axes to arc axis
      Centre offsets (X,Y,distance)
-       1     0.0000  0.0001  0.0001
+       1     0.0001  0.0001  0.0001
        2    -0.0001  0.0005  0.0005
-       3     0.0000 -0.0004  0.0004
-       4     0.0001 -0.0002  0.0002
+       3     0.0001 -0.0004  0.0004
+       4    -0.0001 -0.0002  0.0002
      Target axis solution converged after 3 iterations
      Maximum coordinate residual 0.00205m at 12A4
  Arc is for azimuth axis
@@ -106,10 +248,10 @@ Initiallizing arc B
      Maximum coordinate residual 0.00132m at 20B4
  Combining targets axes to arc axis
      Centre offsets (X,Y,distance)
-       1     0.0004  0.0002  0.0004
-       2     0.0003  0.0000  0.0003
-       3    -0.0005 -0.0004  0.0006
-       4    -0.0001  0.0001  0.0002
+       1     0.0003  0.0002  0.0004
+       2     0.0002  0.0000  0.0002
+       3    -0.0006 -0.0003  0.0007
+       4     0.0001  0.0000  0.0001
      Target axis solution converged after 3 iterations
      Maximum coordinate residual 0.00159m at 16B2
  Arc is for azimuth axis
@@ -198,148 +340,6 @@ Initiallizing arc D
      Target axis solution converged after 3 iterations
      Maximum coordinate residual 0.00263m at 00B4
 
-Setting up axes for antenna WARK12M
-
-Initiallizing arc W
- Setting up target 1
-   Target has 12 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00018m at 04W1
- Setting up target 3
-   Target has 12 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00034m at 28W3
- Setting up target 4
-   Target has 12 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00041m at 12W4
- Setting up target 5
-   Target has 11 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00032m at 28W5
- Setting up target 6
-   Target has 12 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00029m at 12W6
- Combining targets axes to arc axis
-     Centre offsets (X,Y,distance)
-       1     0.0002 -0.0001  0.0002
-       3    -0.0001 -0.0001  0.0001
-       4    -0.0001  0.0001  0.0001
-       5    -0.0002  0.0000  0.0002
-       6     0.0001  0.0001  0.0001
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00052m at 28W4
- Arc is for azimuth axis
- Arc uses targets: 1 3 4 5 6
- Arc uses orientations: 00 02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34
-
-Initiallizing arc X
- Setting up target 1
-   Target has 12 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00022m at 22X1
- Setting up target 3
-   Target has 11 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00029m at 10X3
- Setting up target 4
-   Target has 12 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00019m at 14X4
- Setting up target 5
-   Target has 12 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00024m at 20X5
- Setting up target 6
-   Target has 11 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00029m at 24X6
- Combining targets axes to arc axis
-     Centre offsets (X,Y,distance)
-       1     0.0000 -0.0002  0.0002
-       3    -0.0001  0.0003  0.0003
-       4    -0.0000  0.0000  0.0000
-       5    -0.0000  0.0000  0.0000
-       6     0.0001 -0.0001  0.0002
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00051m at 12X6
- Arc is for azimuth axis
- Arc uses targets: 1 3 4 5 6
- Arc uses orientations: 00 02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34
-
-Initiallizing arc Y
- Setting up target 1
-   Target has 10 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00027m at 00Y1
- Setting up target 3
-   Target has 10 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00014m at 70Y3
- Setting up target 4
-   Target has 9 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00015m at 30Y4
- Setting up target 5
-   Target has 10 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00015m at 40Y5
- Combining targets axes to arc axis
-     Centre offsets (X,Y,distance)
-       1     0.0003  0.0000  0.0003
-       3    -0.0007  0.0001  0.0007
-       4     0.0000  0.0002  0.0002
-       5     0.0003 -0.0002  0.0004
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00064m at 90Y3
- Arc is for elevation axis
- Arc uses targets: 1 3 4 5
- Arc uses orientations: 00 10 20 30 40 50 60 70 80 90
-
-Initiallizing arc Z
- Setting up target 1
-   Target has 10 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00026m at 40Z1
- Setting up target 3
-   Target has 10 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00054m at 40Z3
- Setting up target 4
-   Target has 9 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00034m at 50Z4
- Setting up target 5
-   Target has 10 observations
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00044m at 50Z5
- Combining targets axes to arc axis
-     Centre offsets (X,Y,distance)
-       1     0.0012  0.0002  0.0012
-       3    -0.0021  0.0001  0.0021
-       4     0.0001  0.0000  0.0001
-       5     0.0008 -0.0004  0.0009
-     Target axis solution converged after 3 iterations
-     Maximum coordinate residual 0.00137m at 90Z3
- Arc is for elevation axis
- Arc uses targets: 1 3 4 5
- Arc uses orientations: 00 10 20 30 40 50 60 70 80 90
-
- Merging elevation axis targets
-     Arc Y: maximum offset merging targets 0.0000
-     Arc Z: maximum offset merging targets 0.0015
-     Elevation arc Y: orientation -42.2489 offset -0.0009 m  misalignment 0.0134 degrees
-     Elevation arc Z: orientation 47.8160 offset -0.0009 m  misalignment 0.0170 degrees
-
- Merging azimuth arcs
-     Arc X: maximum offset merging targets 0.0000
-     Arc W: maximum offset merging targets 0.0002
-
- Solving for all antenna parameters
-     Target axis solution converged after 4 iterations
-     Maximum coordinate residual 0.00166m at 90Z3
-
 ======================================================================
 Phase 3: Final constrained adjustment
 
@@ -348,7 +348,7 @@ Calculating 319 parameters
 Iteration 1: max coord change 0.0017m at 00C3
 Iteration 2: max coord change 0.0000m at 00C5
 
-Sum of squared residuals:     1604.450227
+Sum of squared residuals:     1604.450556
 Number of parameters:         319
 Number of observations:       2139
 Degrees of freedom:           1820
@@ -357,10 +357,10 @@ Standard error of unit weight 0.9389
 Summary of residuals
 
   Type       NRes   RMS   
-  AZ            5   0.0010
-  GX            8   1.6681
+  AZ            5   0.0008
+  GX            8   1.7007
   HA          739   0.8642
-  HD            1   0.0118
+  HD            1   0.0111
   LV           46   1.1052
   SD          699   1.0492
   ZD          767   0.8789
@@ -488,22 +488,22 @@ Antenna invariant reference point
      Z coordinate: -3767192.7500 +/- 0.0023
 
 Antenna azimuth axis deflection from geodetic vertical
-   East deflection:   -6.98 +/-   5.00 seconds of arc
-   North deflection:  20.61 +/-   2.51 seconds of arc
+   East deflection:   -6.98 +/-   2.51 seconds of arc
+   North deflection:  20.61 +/-   5.00 seconds of arc
    (Local geodetic deflection of vertical -5.10 -7.70)
 
 Elevation axis configuration
     Offset from azimuth:  0.0010 +/- 0.0001 metres
-    Non-orthogonality:   -1.05   +/- 0.10   seconds of arc
+    Non-orthogonality:   -60.18   +/- 5.47   seconds of arc
 
 Correlation of parameters
-      1.000 -0.369  0.717  0.005  0.003 -0.006 -0.016
-     -0.369  1.000 -0.344 -0.002 -0.010  0.003  0.004
-      0.717 -0.344  1.000 -0.010  0.002 -0.005 -0.006
-      0.005 -0.002 -0.010  1.000  0.051 -0.025 -0.645
-      0.003 -0.010  0.002  0.051  1.000 -0.079 -0.056
-     -0.006  0.003 -0.005 -0.025 -0.079  1.000  0.199
-     -0.016  0.004 -0.006 -0.645 -0.056  0.199  1.000
+      1.000 -0.369  0.717  0.003 -0.005  0.006  0.016
+     -0.369  1.000 -0.344 -0.010  0.002 -0.003 -0.004
+      0.717 -0.344  1.000  0.002  0.010  0.005  0.006
+      0.003 -0.010  0.002  1.000 -0.051  0.079  0.056
+     -0.005  0.002  0.010 -0.051  1.000 -0.025 -0.645
+      0.006 -0.003  0.005  0.079 -0.025  1.000  0.199
+      0.016 -0.004  0.006  0.056 -0.645  0.199  1.000
 
 
 ======================================================================
@@ -515,20 +515,20 @@ Antenna invariant reference point
      Z coordinate: -3767042.1614 +/- 0.0023
 
 Antenna azimuth axis deflection from geodetic vertical
-   East deflection:   -5.13 +/-   1.24 seconds of arc
-   North deflection: -17.94 +/-   2.04 seconds of arc
+   East deflection:   -5.13 +/-   2.04 seconds of arc
+   North deflection: -17.94 +/-   1.24 seconds of arc
    (Local geodetic deflection of vertical -5.10 -7.70)
 
 Elevation axis configuration
     Offset from azimuth:  2.5043 +/- 0.0003 metres
-    Non-orthogonality:    0.07   +/- 0.06   seconds of arc
+    Non-orthogonality:    3.84   +/- 3.41   seconds of arc
 
 Correlation of parameters
-      1.000 -0.363  0.721  0.005 -0.003 -0.022  0.002
-     -0.363  1.000 -0.326  0.001 -0.051  0.005  0.022
-      0.721 -0.326  1.000 -0.018  0.002 -0.015 -0.002
-      0.005  0.001 -0.018  1.000  0.008 -0.140  0.045
-     -0.003 -0.051  0.002  0.008  1.000 -0.013 -0.421
-     -0.022  0.005 -0.015 -0.140 -0.013  1.000 -0.075
-      0.002  0.022 -0.002  0.045 -0.421 -0.075  1.000
+      1.000 -0.363  0.721 -0.003 -0.005 -0.022  0.002
+     -0.363  1.000 -0.326 -0.051 -0.001  0.005  0.022
+      0.721 -0.326  1.000  0.002  0.018 -0.015 -0.002
+     -0.003 -0.051  0.002  1.000 -0.008 -0.013 -0.421
+     -0.005 -0.001  0.018 -0.008  1.000  0.140 -0.045
+     -0.022  0.005 -0.015 -0.013  0.140  1.000 -0.075
+      0.002  0.022 -0.002 -0.421 -0.045 -0.075  1.000
 
