@@ -870,8 +870,10 @@ class Arc(object):
 
         for i in range(len(targets)):
             if i > 0:
-                targets[i:].sort(
-                    key=lambda t: t.countCommonOrientations(orientations), reverse=True
+                targets[i:] = sorted(
+                    targets[i:],
+                    key=lambda t: t.countCommonOrientations(orientations),
+                    reverse=True,
                 )
             targets[i].alignAxes(axisParams, ownOrientations=True)
             orientations = targets[i].mergeOrientations(
@@ -1079,8 +1081,10 @@ class Antenna(object):
         targetParams = {}
         for i in range(len(elevationArcs)):
             if i > 0:
-                elevationArcs[i:].sort(
-                    key=lambda a: a.countCommonTargets(targetParams), reverse=True
+                elevationArcs[i:] = sorted(
+                    elevationArcs[i:],
+                    key=lambda a: a.countCommonTargets(targetParams),
+                    reverse=True,
                 )
             arc = elevationArcs[i]
 
@@ -1206,8 +1210,10 @@ class Antenna(object):
         targetParams = {}
         for i in range(len(azimuthArcs)):
             if i > 0:
-                azimuthArcs[i:].sort(
-                    key=lambda a: a.countCommonTargets(targetParams), reverse=True
+                azimuthArcs[i:] = sorted(
+                    azimuthArcs[i:],
+                    key=lambda a: a.countCommonTargets(targetParams),
+                    reverse=True,
                 )
             arc = azimuthArcs[i]
             arc.alignAxes(axisParams)
