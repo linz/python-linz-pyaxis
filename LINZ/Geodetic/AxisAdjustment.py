@@ -1336,14 +1336,17 @@ class Antenna(object):
             xieta += m.mark.xieta()
         xieta *= 3600 / len(self.targetMarks)
 
+        # The misalignment angle is in radians
         offset = elevationParams.offset
-        misalignment = elevationParams.angle * 3600
+        misalignment = elevationParams.angle * radtosec
+        sign = 1.0
         if offset < 0:
             offset = -offset
             misalignment = -misalignment
+            sign = -1.0
 
-        obseq[5, elevationParams.offsetParam] = 1.0
-        obseq[6, elevationParams.angleParam] = 3600.0
+        obseq[5, elevationParams.offsetParam] = sign
+        obseq[6, elevationParams.angleParam] = sign * radtosec
 
         prmcovar = adjustment.covariance()
         covar = obseq.dot(prmcovar.dot(obseq.T))
