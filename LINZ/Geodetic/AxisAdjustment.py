@@ -1538,6 +1538,25 @@ class AxisAdjustment(Plugin):
                 target, TargetCalibration(target)
             )
 
+        # Prism calibrations are applied to slope distances (SD).  If slope
+        # distances have been converted to horizontal distances (eg by the
+        # csvhor file type) the calibration cannot be applied, so treat this
+        # as an error rather than silently ignoring the calibration.
+        for obs in self.adjustment.observations:
+            if obs.obstype.code != "HD":
+                continue
+            for o in obs.obsvalues:
+                target = self.targetMarks.get(o.trgtstn)
+                if target is None:
+                    continue
+                calibration = self.targetCalibrations[target]
+                if calibration.calculate or calibration.correction != 0.0:
+                    raise RuntimeError(
+                        "Target {0} has a prism calibration but is observed with "
+                        "horizontal distances (eg from csvhor files), to which the "
+                        "calibration cannot be applied".format(target)
+                    )
+
     def estimateAntennaeParameters(self):
         solved = True
         for a in list(self.antennae.values()):
