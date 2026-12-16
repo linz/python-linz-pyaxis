@@ -983,12 +983,15 @@ class Arc(object):
                     offsets.append(params.offset - t.params.offset * factor)
                     radii.append((params.radius, t.params.radius))
 
-            if apply and len(diffs) == 0:
-                raise RuntimeError(
-                    "Cannot combine targets for arc "
-                    + self.name
-                    + ": no common targets"
-                )
+            if len(diffs) == 0:
+                if apply:
+                    raise RuntimeError(
+                        "Cannot combine targets for arc "
+                        + self.name
+                        + ": no common targets"
+                    )
+                # Testing only (apply=False), so report an infinite error
+                return targetParams, float("inf")
 
             diff0 = diffs[0]
             diffs = (
