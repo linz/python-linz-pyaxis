@@ -1443,6 +1443,7 @@ class AxisAdjustment(Plugin):
 
     def initPlugin(self):
         self.axesDefined = False
+        self.solutionComplete = False
         self.antennae = {}
         self.targetMarks = {}
         self.targetCalibrations = {}
@@ -1662,6 +1663,7 @@ class AxisAdjustment(Plugin):
         for name, a in self.antennae.items():
             xyz = a.ivpCoordinates()[0]
             self.stations().get(name).setXYZ(xyz)
+        self.solutionComplete = True
 
     def saveUnconstrainedCoords(self):
         self.unconstrainedCoords = {}
@@ -1690,6 +1692,14 @@ class AxisAdjustment(Plugin):
             sys.exit()
 
     def report(self):
+        # Reports are also run after a failed adjustment.  Antenna parameters
+        # are only valid once the final adjustment has completed.
+        if not self.solutionComplete:
+            if len(self.antennae) > 0:
+                self.write(
+                    "\n*** Axis adjustment did not complete - antenna results not reported\n"
+                )
+            return
         listCalibrations = False
         for c in list(self.targetCalibrations.values()):
             if c.calculate or c.correction != 0.0:
@@ -1718,7 +1728,7 @@ class AxisAdjustment(Plugin):
             self.write("\n")
 
     def writeTargetAdjustments(self):
-        if self.options.targetAdjustmentCsv is None:
+        if self.options.targetAdjustmentCsv is None or not self.solutionComplete:
             return
         offsetsvalid = True
         for target in sorted(self.targetCalibrations):
