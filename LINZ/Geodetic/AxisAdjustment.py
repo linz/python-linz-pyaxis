@@ -1325,8 +1325,14 @@ class Antenna(object):
         de = uvw[2].dot(cenu[0]) * radtosec
         dn = uvw[2].dot(cenu[1]) * radtosec
 
+        # The U and V rotation parameters (see AxisParams.updateAxis) change
+        # the azimuth axis w by approximately -v.dU + u.dV, so the deflections
+        # w.east and w.north change by -(v.east)dU + (u.east)dV and
+        # -(v.north)dU + (u.north)dV.
+        pu, pv = azimuthParams.params[:2]
         for i in range(2):
-            obseq[i + 3, azimuthParams.params[i]] = radtosec
+            obseq[i + 3, pu] = -uvw[1].dot(cenu[i]) * radtosec
+            obseq[i + 3, pv] = uvw[0].dot(cenu[i]) * radtosec
 
         # Determine local deflection of the vertical.  Crudely done by using
         # target marks
