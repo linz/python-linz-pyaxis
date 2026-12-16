@@ -951,13 +951,20 @@ class Arc(object):
     def countCommonTargets(self, targetParams):
         return sum((1 for t in list(self.targets.values()) if t.name in targetParams))
 
-    def mergeTargetParams(self, targetParams, apply=True, reverse=False):
+    def mergeTargetParams(
+        self, targetParams, apply=True, reverse=False, shiftCentre=False
+    ):
         """
         Combine targets for an arc to ensure a common set of parameters.
-        Adjusts centre of arc axisParams to match offsets, adjusts targets
-        to match angles.  Replaces target parameters with common parameters
-        from the targets dictionary if apply is True.  If reverse=True then
-        the value is tested with the offsets and angles reversed, 
+        Adjusts targets to match angles and offsets.  Replaces target
+        parameters with common parameters from the targets dictionary if
+        apply is True.  If shiftCentre is also True then the centre of the
+        arc axisParams is moved along the axis by the mean difference between
+        the common and the arc's own target offsets, so that the positions
+        predicted for this arc's targets are unchanged.  This must only be
+        used if the arc axisParams belongs to this arc alone.
+        If reverse=True then the value is tested with the offsets and
+        angles reversed,
 
         Returns an updated list of targets adding those from this arc not 
         already included, and measure of the greatest difference between
@@ -1023,6 +1030,8 @@ class Arc(object):
                 t.params = targetParams[t.name]
             for o in self.orientations:
                 o.setAngle(o.angle - diff0)
+            if shiftCentre:
+                self.axisParams.centre -= offset0 * self.axisParams.axes[2]
 
         return targetParams, maxError
 
@@ -1104,7 +1113,7 @@ class Antenna(object):
                     arcAxisParams = AxisParams(arc.name, axes, arc.axisParams.centre)
                     arc.alignAxes(arcAxisParams)
 
-            targets, maxError = arc.mergeTargetParams(targetParams)
+            targets, maxError = arc.mergeTargetParams(targetParams, shiftCentre=True)
             self.write(
                 "     Arc {0}: maximum offset merging targets {1:.4f}\n".format(
                     arc.name, maxError
