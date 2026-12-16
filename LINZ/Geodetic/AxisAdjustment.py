@@ -1471,18 +1471,24 @@ class AxisAdjustment(Plugin):
             options.debugTargetAdjustmentTotalChange = options.boolOption(value)
 
         elif item == "target_calibration":
-            parts = value.lower().split()
+            # target_calibration target [calculate] [value]
+            # The target name is case sensitive, as it must match the name
+            # captured by axis_target_re.  A value is required unless the
+            # calibration is calculated.
+            parts = value.split()
             if len(parts) < 2:
                 raise RuntimeError("Invalid target_calibration: " + value)
             target = parts.pop(0)
-            calculate = False
-            correction = 0.0
-            if parts[0] == "calculate":
-                calculate = True
+            calculate = parts[0].lower() == "calculate"
+            if calculate:
                 parts.pop(0)
-                if len(parts) == 1 and re.match(r"[+-]?\d+(\.\d+)$", parts[0]):
+            correction = 0.0
+            if len(parts) > 1 or (len(parts) == 0 and not calculate):
+                raise RuntimeError("Invalid target_calibration: " + value)
+            if len(parts) == 1:
+                try:
                     correction = float(parts[0])
-                elif len(parts) > 0 or not calculate:
+                except ValueError:
                     raise RuntimeError("Invalid target_calibration: " + value)
             options.targetCalibrations[target] = TargetCalibration(
                 target, correction, calculate
