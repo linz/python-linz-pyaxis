@@ -1590,7 +1590,7 @@ class AxisAdjustment(Plugin):
                 target = self.targetMarks.get(o.trgtstn, None)
                 if target is not None:
                     calibration = self.targetCalibrations[target]
-                    obseq.obsres += calibration.correction
+                    obseq.obsres[i, 0] += calibration.correction
                     if (
                         self.phase == self.FINAL_ADJUSTMENT
                         and calibration.prmno is not None
