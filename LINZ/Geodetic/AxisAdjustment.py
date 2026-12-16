@@ -815,7 +815,7 @@ class Arc(object):
         # relative to preferred axis)
 
         targets.sort(key=lambda t: wvec.dot(t.axisParams.centre))
-        centre = targets[0].axisParams.centre
+        centre = targets[0].axisParams.centre.copy()
         if False:
             wvec += targets[-1].axisParams.centre - targets[0].axisParams.centre
             wvec /= veclen(wvec)
@@ -1111,12 +1111,13 @@ class Antenna(object):
         # Calculate a centre that is best aligned with elevation axes
         # (ie trial Antenna Reference Point)
 
-        wvec = azimuthArcs[0].axisParams.axes[2]
-        centre = azimuthArcs[0].axisParams.centre
+        # Copy the first arc's values so that averaging does not modify that arc
+        wvec = azimuthArcs[0].axisParams.axes[2].copy()
+        centre = azimuthArcs[0].axisParams.centre.copy()
         for arc in azimuthArcs[1:]:
             wvec += arc.axisParams.axes[2]
             centre += arc.axisParams.centre
-        wvec /= len(azimuthArcs)
+        wvec /= veclen(wvec)
         centre /= len(azimuthArcs)
 
         lon, lat, hgt = GRS80.geodetic(centre)
