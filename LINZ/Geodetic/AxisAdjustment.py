@@ -491,12 +491,11 @@ class TargetMarkAdjustment(object):
 
         if writeTotalChange:
             self.write("     Total parameter changes in adjustment\n")
-            prmNames = {}
-            for p in params:
-                prmNames.update(p.parameters())
             for i, v in enumerate(totalChange):
                 self.write(
-                    "       {0:3d} {1:<30s} {2:15.8f}\n".format(i, prmNames[i], v)
+                    "       {0:3d} {1:<30s} {2:15.8f}\n".format(
+                        i, self.parameters[i], v
+                    )
                 )
 
         if not converged:
