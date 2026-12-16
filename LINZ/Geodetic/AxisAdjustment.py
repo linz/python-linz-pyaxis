@@ -820,8 +820,11 @@ class Arc(object):
             wvec += targets[-1].axisParams.centre - targets[0].axisParams.centre
             wvec /= veclen(wvec)
 
-        # Check if this is an azimuth axis, and if so ensure that the vector is pointing up
+        # Check if this is an azimuth axis, and if so ensure that the vector is pointing up.
+        # wvec is weighted by target radius, so normalise it before testing
+        # its alignment with the vertical.
 
+        wvec /= veclen(wvec)
         lon, lat, hgt = GRS80.geodetic(centre)
         local_enu = GRS80.enu_axes(lon, lat)
         vdot = wvec.dot(local_enu[2])
@@ -832,7 +835,6 @@ class Arc(object):
 
         # Form an orthonormal set of axis using the plane of the target with
         # the greatest radius
-        wvec /= veclen(wvec)
         targets.sort(key=lambda t: t.params.radius)
         uvec = np.cross(targets[-1].axisParams.axes[1], wvec)
         uvec /= veclen(uvec)
