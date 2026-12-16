@@ -629,7 +629,7 @@ class Target(object):
         # first mark.
 
         uvec = self.marks[0].mark.xyz() - centre
-        uvec -= (uvec.dot(wvec)) * uvec
+        uvec -= (uvec.dot(wvec)) * wvec
         uvec /= veclen(uvec)
         vvec = np.cross(wvec, uvec)
         axis_axes = np.vstack((uvec, vvec, wvec))
