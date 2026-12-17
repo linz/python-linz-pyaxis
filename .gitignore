@@ -9,3 +9,6 @@ debian/python3-linz*
 debian/debhelper.log
 debian/substvars
 debian/files
+
+# Local working files
+temp/
