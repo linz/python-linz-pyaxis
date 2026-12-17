@@ -4,7 +4,7 @@ linz-pyaxis package
 Provides the pyaxis script for adjusting antenna local tie surveys.
 
 This requires the `python-linz-adjustment <http://github.com/linz/python-linz-adjustment>`_
-and `python-linz-geodetic <http://github.com/linz/pyhon-linz-geodetic>`_ packages.  
+and `python-linz-geodetic <http://github.com/linz/python-linz-geodetic>`_ packages.  
 
 The adds functionality to the LINZ.Geodetic.Adjustment python module
 for calculating the Invariant Point of a radio telescope, which is the 
