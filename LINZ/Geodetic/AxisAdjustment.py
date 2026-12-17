@@ -174,7 +174,7 @@ class AxisParams(object):
                 self.axes
             )
         if self.params[2] is not None:
-            self.centre += params[[self.params[2:5]]]
+            self.centre += params[self.params[2:5]]
         return True
 
     @staticmethod
@@ -491,12 +491,11 @@ class TargetMarkAdjustment(object):
 
         if writeTotalChange:
             self.write("     Total parameter changes in adjustment\n")
-            prmNames = {}
-            for p in params:
-                prmNames.update(p.parameters())
             for i, v in enumerate(totalChange):
                 self.write(
-                    "       {0:3d} {1:<30s} {2:15.8f}\n".format(i, prmNames[i], v)
+                    "       {0:3d} {1:<30s} {2:15.8f}\n".format(
+                        i, self.parameters[i], v
+                    )
                 )
 
         if not converged:
@@ -629,7 +628,7 @@ class Target(object):
         # first mark.
 
         uvec = self.marks[0].mark.xyz() - centre
-        uvec -= (uvec.dot(wvec)) * uvec
+        uvec -= (uvec.dot(wvec)) * wvec
         uvec /= veclen(uvec)
         vvec = np.cross(wvec, uvec)
         axis_axes = np.vstack((uvec, vvec, wvec))
@@ -815,13 +814,16 @@ class Arc(object):
         # relative to preferred axis)
 
         targets.sort(key=lambda t: wvec.dot(t.axisParams.centre))
-        centre = targets[0].axisParams.centre
+        centre = targets[0].axisParams.centre.copy()
         if False:
             wvec += targets[-1].axisParams.centre - targets[0].axisParams.centre
             wvec /= veclen(wvec)
 
-        # Check if this is an azimuth axis, and if so ensure that the vector is pointing up
+        # Check if this is an azimuth axis, and if so ensure that the vector is pointing up.
+        # wvec is weighted by target radius, so normalise it before testing
+        # its alignment with the vertical.
 
+        wvec /= veclen(wvec)
         lon, lat, hgt = GRS80.geodetic(centre)
         local_enu = GRS80.enu_axes(lon, lat)
         vdot = wvec.dot(local_enu[2])
@@ -832,7 +834,6 @@ class Arc(object):
 
         # Form an orthonormal set of axis using the plane of the target with
         # the greatest radius
-        wvec /= veclen(wvec)
         targets.sort(key=lambda t: t.params.radius)
         uvec = np.cross(targets[-1].axisParams.axes[1], wvec)
         uvec /= veclen(uvec)
@@ -868,8 +869,10 @@ class Arc(object):
 
         for i in range(len(targets)):
             if i > 0:
-                targets[i:].sort(
-                    key=lambda t: t.countCommonOrientations(orientations), reverse=True
+                targets[i:] = sorted(
+                    targets[i:],
+                    key=lambda t: t.countCommonOrientations(orientations),
+                    reverse=True,
                 )
             targets[i].alignAxes(axisParams, ownOrientations=True)
             orientations = targets[i].mergeOrientations(
@@ -947,13 +950,20 @@ class Arc(object):
     def countCommonTargets(self, targetParams):
         return sum((1 for t in list(self.targets.values()) if t.name in targetParams))
 
-    def mergeTargetParams(self, targetParams, apply=True, reverse=False):
+    def mergeTargetParams(
+        self, targetParams, apply=True, reverse=False, shiftCentre=False
+    ):
         """
         Combine targets for an arc to ensure a common set of parameters.
-        Adjusts centre of arc axisParams to match offsets, adjusts targets
-        to match angles.  Replaces target parameters with common parameters
-        from the targets dictionary if apply is True.  If reverse=True then
-        the value is tested with the offsets and angles reversed, 
+        Adjusts targets to match angles and offsets.  Replaces target
+        parameters with common parameters from the targets dictionary if
+        apply is True.  If shiftCentre is also True then the centre of the
+        arc axisParams is moved along the axis by the mean difference between
+        the common and the arc's own target offsets, so that the positions
+        predicted for this arc's targets are unchanged.  This must only be
+        used if the arc axisParams belongs to this arc alone.
+        If reverse=True then the value is tested with the offsets and
+        angles reversed,
 
         Returns an updated list of targets adding those from this arc not 
         already included, and measure of the greatest difference between
@@ -979,12 +989,15 @@ class Arc(object):
                     offsets.append(params.offset - t.params.offset * factor)
                     radii.append((params.radius, t.params.radius))
 
-            if apply and len(diffs) == 0:
-                raise RuntimeError(
-                    "Cannot combine targets for arc "
-                    + self.name
-                    + ": no common targets"
-                )
+            if len(diffs) == 0:
+                if apply:
+                    raise RuntimeError(
+                        "Cannot combine targets for arc "
+                        + self.name
+                        + ": no common targets"
+                    )
+                # Testing only (apply=False), so report an infinite error
+                return targetParams, float("inf")
 
             diff0 = diffs[0]
             diffs = (
@@ -1016,6 +1029,8 @@ class Arc(object):
                 t.params = targetParams[t.name]
             for o in self.orientations:
                 o.setAngle(o.angle - diff0)
+            if shiftCentre:
+                self.axisParams.centre -= offset0 * self.axisParams.axes[2]
 
         return targetParams, maxError
 
@@ -1077,8 +1092,10 @@ class Antenna(object):
         targetParams = {}
         for i in range(len(elevationArcs)):
             if i > 0:
-                elevationArcs[i:].sort(
-                    key=lambda a: a.countCommonTargets(targetParams), reverse=True
+                elevationArcs[i:] = sorted(
+                    elevationArcs[i:],
+                    key=lambda a: a.countCommonTargets(targetParams),
+                    reverse=True,
                 )
             arc = elevationArcs[i]
 
@@ -1095,7 +1112,7 @@ class Antenna(object):
                     arcAxisParams = AxisParams(arc.name, axes, arc.axisParams.centre)
                     arc.alignAxes(arcAxisParams)
 
-            targets, maxError = arc.mergeTargetParams(targetParams)
+            targets, maxError = arc.mergeTargetParams(targetParams, shiftCentre=True)
             self.write(
                 "     Arc {0}: maximum offset merging targets {1:.4f}\n".format(
                     arc.name, maxError
@@ -1109,12 +1126,13 @@ class Antenna(object):
         # Calculate a centre that is best aligned with elevation axes
         # (ie trial Antenna Reference Point)
 
-        wvec = azimuthArcs[0].axisParams.axes[2]
-        centre = azimuthArcs[0].axisParams.centre
+        # Copy the first arc's values so that averaging does not modify that arc
+        wvec = azimuthArcs[0].axisParams.axes[2].copy()
+        centre = azimuthArcs[0].axisParams.centre.copy()
         for arc in azimuthArcs[1:]:
             wvec += arc.axisParams.axes[2]
             centre += arc.axisParams.centre
-        wvec /= len(azimuthArcs)
+        wvec /= veclen(wvec)
         centre /= len(azimuthArcs)
 
         lon, lat, hgt = GRS80.geodetic(centre)
@@ -1203,8 +1221,10 @@ class Antenna(object):
         targetParams = {}
         for i in range(len(azimuthArcs)):
             if i > 0:
-                azimuthArcs[i:].sort(
-                    key=lambda a: a.countCommonTargets(targetParams), reverse=True
+                azimuthArcs[i:] = sorted(
+                    azimuthArcs[i:],
+                    key=lambda a: a.countCommonTargets(targetParams),
+                    reverse=True,
                 )
             arc = azimuthArcs[i]
             arc.alignAxes(axisParams)
@@ -1325,8 +1345,14 @@ class Antenna(object):
         de = uvw[2].dot(cenu[0]) * radtosec
         dn = uvw[2].dot(cenu[1]) * radtosec
 
+        # The U and V rotation parameters (see AxisParams.updateAxis) change
+        # the azimuth axis w by approximately -v.dU + u.dV, so the deflections
+        # w.east and w.north change by -(v.east)dU + (u.east)dV and
+        # -(v.north)dU + (u.north)dV.
+        pu, pv = azimuthParams.params[:2]
         for i in range(2):
-            obseq[i + 3, azimuthParams.params[i]] = radtosec
+            obseq[i + 3, pu] = -uvw[1].dot(cenu[i]) * radtosec
+            obseq[i + 3, pv] = uvw[0].dot(cenu[i]) * radtosec
 
         # Determine local deflection of the vertical.  Crudely done by using
         # target marks
@@ -1336,14 +1362,17 @@ class Antenna(object):
             xieta += m.mark.xieta()
         xieta *= 3600 / len(self.targetMarks)
 
+        # The misalignment angle is in radians
         offset = elevationParams.offset
-        misalignment = elevationParams.angle * 3600
+        misalignment = elevationParams.angle * radtosec
+        sign = 1.0
         if offset < 0:
             offset = -offset
             misalignment = -misalignment
+            sign = -1.0
 
-        obseq[5, elevationParams.offsetParam] = 1.0
-        obseq[6, elevationParams.angleParam] = 3600.0
+        obseq[5, elevationParams.offsetParam] = sign
+        obseq[6, elevationParams.angleParam] = sign * radtosec
 
         prmcovar = adjustment.covariance()
         covar = obseq.dot(prmcovar.dot(obseq.T))
@@ -1414,6 +1443,7 @@ class AxisAdjustment(Plugin):
 
     def initPlugin(self):
         self.axesDefined = False
+        self.solutionComplete = False
         self.antennae = {}
         self.targetMarks = {}
         self.targetCalibrations = {}
@@ -1462,18 +1492,27 @@ class AxisAdjustment(Plugin):
             options.debugTargetAdjustmentTotalChange = options.boolOption(value)
 
         elif item == "target_calibration":
-            parts = value.lower().split()
+            # target_calibration target [calculate] [value]
+            # The target name is case sensitive, as it must match the name
+            # captured by axis_target_re.  A value is required unless the
+            # calibration is calculated.
+            parts = value.split()
             if len(parts) < 2:
                 raise RuntimeError("Invalid target_calibration: " + value)
             target = parts.pop(0)
-            calculate = False
-            correction = 0.0
-            if parts[0] == "calculate":
-                calculate = True
+            calculate = parts[0].lower() == "calculate"
+            if calculate:
                 parts.pop(0)
-                if len(parts) == 1 and re.match(r"[+-]?\d+(\.\d+)$", parts[0]):
+            correction = 0.0
+            if len(parts) > 1 or (len(parts) == 0 and not calculate):
+                raise RuntimeError("Invalid target_calibration: " + value)
+            if len(parts) == 1:
+                try:
                     correction = float(parts[0])
-                elif len(parts) > 0 or not calculate:
+                except ValueError:
+                    correction = None
+                # float() also accepts nan, inf, and overflows such as 1e309
+                if correction is None or not math.isfinite(correction):
                     raise RuntimeError("Invalid target_calibration: " + value)
             options.targetCalibrations[target] = TargetCalibration(
                 target, correction, calculate
@@ -1522,6 +1561,25 @@ class AxisAdjustment(Plugin):
             self.targetCalibrations[target] = self.options.targetCalibrations.get(
                 target, TargetCalibration(target)
             )
+
+        # Prism calibrations are applied to slope distances (SD).  If slope
+        # distances have been converted to horizontal distances (eg by the
+        # csvhor file type) the calibration cannot be applied, so treat this
+        # as an error rather than silently ignoring the calibration.
+        for obs in self.adjustment.observations:
+            if obs.obstype.code != "HD":
+                continue
+            for o in obs.obsvalues:
+                target = self.targetMarks.get(o.trgtstn)
+                if target is None:
+                    continue
+                calibration = self.targetCalibrations[target]
+                if calibration.calculate or calibration.correction != 0.0:
+                    raise RuntimeError(
+                        "Target {0} has a prism calibration but is observed with "
+                        "horizontal distances (eg from csvhor files), to which the "
+                        "calibration cannot be applied".format(target)
+                    )
 
     def estimateAntennaeParameters(self):
         solved = True
@@ -1575,7 +1633,7 @@ class AxisAdjustment(Plugin):
                 target = self.targetMarks.get(o.trgtstn, None)
                 if target is not None:
                     calibration = self.targetCalibrations[target]
-                    obseq.obsres += calibration.correction
+                    obseq.obsres[i, 0] += calibration.correction
                     if (
                         self.phase == self.FINAL_ADJUSTMENT
                         and calibration.prmno is not None
@@ -1608,6 +1666,7 @@ class AxisAdjustment(Plugin):
         for name, a in self.antennae.items():
             xyz = a.ivpCoordinates()[0]
             self.stations().get(name).setXYZ(xyz)
+        self.solutionComplete = True
 
     def saveUnconstrainedCoords(self):
         self.unconstrainedCoords = {}
@@ -1636,6 +1695,14 @@ class AxisAdjustment(Plugin):
             sys.exit()
 
     def report(self):
+        # Reports are also run after a failed adjustment.  Antenna parameters
+        # are only valid once the final adjustment has completed.
+        if not self.solutionComplete:
+            if len(self.antennae) > 0:
+                self.write(
+                    "\n*** Axis adjustment did not complete - antenna results not reported\n"
+                )
+            return
         listCalibrations = False
         for c in list(self.targetCalibrations.values()):
             if c.calculate or c.correction != 0.0:
@@ -1664,7 +1731,7 @@ class AxisAdjustment(Plugin):
             self.write("\n")
 
     def writeTargetAdjustments(self):
-        if self.options.targetAdjustmentCsv is None:
+        if self.options.targetAdjustmentCsv is None or not self.solutionComplete:
             return
         offsetsvalid = True
         for target in sorted(self.targetCalibrations):
