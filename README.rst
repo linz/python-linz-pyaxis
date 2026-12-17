@@ -74,7 +74,7 @@ Finally the adjustment needs a configuration file.  A sample configuration file 
 ::
     pyaxis -c myconfig.cfg
     
-This will create a configuration file naemd myconfig.cfg. This needs to be edited to define the parameters for the survey.  
+This will create a configuration file named myconfig.cfg. This needs to be edited to define the parameters for the survey.  
 In particular the parameters most likely to need editing are:
 
 * Input files:
