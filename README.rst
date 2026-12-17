@@ -16,7 +16,10 @@ It would be a minor modification to adapt this to telescopes with a horizontal
 primary axis.  
 
 This software is an extension of the python-linz-adjustment module which adds the 
-functionality to calculate the antennae reference points.  It is otherw
+functionality to calculate the antennae reference points. 
+
+See the [algorithm description](doc/algorithm.md) for more details of the survey
+and calculation method.
 
 Survey requirements
 ===================
