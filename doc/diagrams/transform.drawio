@@ -1,0 +1,82 @@
+<mxfile host="drawio">
+  <diagram id="transform" name="Target mark model">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="tp" value="&lt;b&gt;Target&lt;/b&gt;&lt;br&gt;(&lt;i&gt;r&lt;/i&gt;, 0, &lt;i&gt;h&lt;/i&gt;)&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;radius, offset along axis&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="150" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ta" value="&lt;b&gt;R&lt;sub&gt;z&lt;/sub&gt;(θ&lt;sub&gt;t&lt;/sub&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;target angle&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="150" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="or" value="&lt;b&gt;R&lt;sub&gt;z&lt;/sub&gt;(φ&lt;sub&gt;k&lt;/sub&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;orientation k of the arc&lt;br&gt;(rotation about the arc's axis)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="360" y="150" width="160" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sw" value="axis swap&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;elevation axis → azimuth &lt;i&gt;v&lt;/i&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="580" y="270" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="al" value="&lt;b&gt;R(α)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;non-orthogonality&lt;br&gt;(rotation about &lt;i&gt;u&lt;/i&gt;)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="740" y="270" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="of" value="&lt;b&gt;+ (&lt;i&gt;e&lt;/i&gt;, 0, 0)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;axis offset&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="890" y="270" width="110" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ps" value="&lt;b&gt;R&lt;sub&gt;z&lt;/sub&gt;(ψ&lt;sub&gt;a&lt;/sub&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;azimuth of&lt;br&gt;elevation arc a&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="270" width="110" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="az" value="&lt;b&gt;A&lt;sup&gt;T&lt;/sup&gt;·uvw + c&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;azimuth axes A, rotated by U, V&lt;br&gt;c = IVP (X, Y, Z)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="140" width="170" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="xyz" value="&lt;b&gt;mark XYZ&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="30" width="110" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lab1" value="azimuth arc" style="text;html=1;fontStyle=2;fontColor=#666666;align=center;" vertex="1" parent="1">
+          <mxGeometry x="700" y="155" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2" value="elevation arc" style="text;html=1;fontStyle=2;fontColor=#666666;align=left;" vertex="1" parent="1">
+          <mxGeometry x="530" y="345" width="120" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="html=1;endArrow=block;" edge="1" parent="1" source="tp" target="ta"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="html=1;endArrow=block;" edge="1" parent="1" source="ta" target="or"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="html=1;endArrow=block;" edge="1" parent="1" source="or" target="az"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="or" target="sw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="html=1;endArrow=block;" edge="1" parent="1" source="sw" target="al"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="html=1;endArrow=block;" edge="1" parent="1" source="al" target="of"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="html=1;endArrow=block;" edge="1" parent="1" source="of" target="ps"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="html=1;endArrow=block;" edge="1" parent="1" source="ps" target="az"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="html=1;endArrow=block;" edge="1" parent="1" source="az" target="xyz"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="lg1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="400" width="20" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lg1t" value="target parameters (shared by all arcs of the same axis type)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="45" y="397" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="20" y="425" width="20" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lg2t" value="orientation parameters (one per angle code per arc)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="45" y="422" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="450" y="400" width="20" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3t" value="elevation axis parameters (α, e per antenna; ψ per elevation arc)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="475" y="397" width="420" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="450" y="425" width="20" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lg4t" value="azimuth axis parameters (direction U, V and IVP X, Y, Z per antenna)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="475" y="422" width="420" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1529,7 +1529,7 @@ class AxisAdjustment(Plugin):
         if self.axesDefined:
             return
         tgtre = self.options.axisTargetRe
-        matchcode = tgtre.match if tgtre is not None else lambda c: None
+        matchcode = tgtre.fullmatch if tgtre is not None else lambda c: None
         # Create lookup from arc name to antenna name
         antennaeArcs = self.options.antennaeArcs
         arcAntenna = {}

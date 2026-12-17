@@ -22,6 +22,10 @@ use_plugin axis_adjustment
 # defines the position on the arc, and target identifies the specific 
 # target attached to the telescope.
 #
+# The regular expression must match the whole station code.  Any station
+# whose code matches it, with an arc listed in antenna_arcs, is treated as
+# an antenna target, so use a pattern that control marks cannot match.
+#
 # The series of target positions for each arc are used to identify the 
 # rotation axis of the arc, and the set of horizontal and vertical arc
 # rotation axes identify the primary rotation axis of the telescope, the
